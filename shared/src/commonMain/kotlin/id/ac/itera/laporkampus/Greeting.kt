@@ -4,6 +4,10 @@ class Greeting {
     private val platform = getPlatform()
 
     fun greet(): String {
-        return sayHello(platform.name)
+        return sayHello(
+            nama = "Ghifar",
+            nim = "124140091",
+            platform = platform.name
+        )
     }
 }
