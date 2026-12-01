@@ -9,6 +9,13 @@ import kotlinx.coroutines.delay
 import id.ac.itera.laporkampus.data.pantauStatus
 import id.ac.itera.laporkampus.model.label
 import kotlinx.coroutines.flow.collect
+import id.ac.itera.laporkampus.data.pantauStatus
+import id.ac.itera.laporkampus.model.StatusLaporan
+import id.ac.itera.laporkampus.model.label
+
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 
 fun jalankanLatihanCoroutines() = runBlocking {
 
@@ -101,6 +108,10 @@ fun jalankanFlowDuaKali() = runBlocking {
 
     // Membuat satu objek Flow
     val aliran = pantauStatus(7)
+        .map { it.label() }
+        .filter { it != "Menunggu petugas" }
+        .onEach { println("Log: $it") }
+        .collect { println("Notifikasi: $it") }
 
     println("\n=== PENGUJIAN FLOW ===")
 
