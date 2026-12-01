@@ -5,6 +5,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 
 // Mengambil satu laporan dengan simulasi waktu tunggu 1000 ms
 suspend fun ambilLaporan(id: Int): Laporan {
@@ -38,4 +40,21 @@ suspend fun muatDetail(id: Int): Laporan {
         // Mengambil laporan pada dispatcher IO
         ambilLaporan(id)
     }
+}
+
+// Memantau perubahan status laporan
+fun pantauStatus(id: Int): Flow<StatusLaporan> = flow {
+
+    // Status pertama
+    emit(StatusLaporan.Baru)
+
+    delay(1500)
+
+    // Status kedua
+    emit(StatusLaporan.Diproses("Pak Joko"))
+
+    delay(2000)
+
+    // Status ketiga
+    emit(StatusLaporan.Selesai("Lampu proyektor diganti"))
 }

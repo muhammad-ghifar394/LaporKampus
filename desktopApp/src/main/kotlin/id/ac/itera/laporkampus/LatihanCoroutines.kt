@@ -6,6 +6,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import kotlin.system.measureTimeMillis
 import kotlinx.coroutines.delay
+import id.ac.itera.laporkampus.data.pantauStatus
+import id.ac.itera.laporkampus.model.label
+import kotlinx.coroutines.flow.collect
 
 fun jalankanLatihanCoroutines() = runBlocking {
 
@@ -91,4 +94,33 @@ fun jalankanNomorDua() = runBlocking {
     }
 
     println("Total waktu: $waktu ms")
+}
+
+// Menguji Flow dengan collect dua kali
+fun jalankanFlowDuaKali() = runBlocking {
+
+    // Membuat satu objek Flow
+    val aliran = pantauStatus(7)
+
+    println("\n=== PENGUJIAN FLOW ===")
+
+    // Mengukur total waktu kedua collect
+    val waktu = measureTimeMillis {
+
+        // Collect pertama
+        println("\n--- COLLECT PERTAMA ---")
+
+        aliran.collect { status ->
+            println(status.label())
+        }
+
+        // Collect kedua
+        println("\n--- COLLECT KEDUA ---")
+
+        aliran.collect { status ->
+            println(status.label())
+        }
+    }
+
+    println("\nTotal waktu: $waktu ms")
 }
