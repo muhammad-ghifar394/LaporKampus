@@ -2,6 +2,9 @@ package id.ac.itera.laporkampus.data
 
 import id.ac.itera.laporkampus.model.Laporan
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
 
 // Mengambil satu laporan dengan simulasi waktu tunggu 1000 ms
 suspend fun ambilLaporan(id: Int): Laporan {
@@ -25,4 +28,14 @@ suspend fun ambilRiwayat(id: Int): List<String> {
         "Dikirim 08.10",
         "Diterima 08.40"
     )
+}
+
+// Mengambil detail laporan menggunakan Dispatcher IO
+suspend fun muatDetail(id: Int): Laporan {
+
+    return withContext(Dispatchers.IO) {
+
+        // Mengambil laporan pada dispatcher IO
+        ambilLaporan(id)
+    }
 }
