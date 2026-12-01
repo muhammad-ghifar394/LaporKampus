@@ -5,14 +5,14 @@ import androidx.compose.ui.window.application
 
 fun main() {
 
-    // Menjalankan pengujian Coroutines
     jalankanLatihanCoroutines()
 
-    // Menjalankan aplikasi LaporKampus
+    jalankanNomorDua()
+
     application {
         Window(
             onCloseRequest = ::exitApplication,
-            title = "LaporKampus",
+            title = "LaporKampus"
         ) {
             App()
         }
