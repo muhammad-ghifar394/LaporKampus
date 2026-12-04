@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.painterResource
 import id.ac.itera.laporkampus.ui.SapaanPelapor
+import id.ac.itera.laporkampus.ui.TombolAksi
 
 import laporkampus.shared.generated.resources.Res
 import laporkampus.shared.generated.resources.compose_multiplatform
@@ -37,6 +38,17 @@ fun App() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             tampilkanSapaan()
+            TombolAksi(
+                onLaporClick = {
+                    showContent = true
+                },
+                onDetailClick = {
+                    showContent = true
+                },
+                onBatalClick = {
+                    showContent = false
+                }
+            )
 //            Button(onClick = { showContent = !showContent }) {
 //                Text("Click me!")
 //            }
