@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
 import id.ac.itera.laporkampus.ui.LayarDaftar
+import id.ac.itera.laporkampus.ui.BarisLokasi
 
 import laporkampus.shared.generated.resources.Res
 import laporkampus.shared.generated.resources.compose_multiplatform
@@ -34,6 +35,10 @@ fun tampilkanSapaan() {
 @Preview
 fun App() {
     MaterialTheme {
+        BarisLokasi(
+            lokasi = "GKU 1 R201",
+            waktu = "10 menit lalu"
+        )
         val contoh = listOf(
             Laporan(
                 1,
