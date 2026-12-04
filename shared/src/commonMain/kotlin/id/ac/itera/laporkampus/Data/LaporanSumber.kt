@@ -1,16 +1,14 @@
 package id.ac.itera.laporkampus.data
 
 import id.ac.itera.laporkampus.model.Laporan
-import kotlinx.coroutines.delay
+import id.ac.itera.laporkampus.model.StatusLaporan
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.withContext
 
-// Mengambil satu laporan dengan simulasi waktu tunggu 1000 ms
 suspend fun ambilLaporan(id: Int): Laporan {
-
     delay(1000)
 
     return Laporan(
@@ -21,9 +19,7 @@ suspend fun ambilLaporan(id: Int): Laporan {
     )
 }
 
-// Mengambil riwayat laporan dengan waktu tunggu 1500 ms
 suspend fun ambilRiwayat(id: Int): List<String> {
-
     delay(1500)
 
     return listOf(
@@ -32,29 +28,14 @@ suspend fun ambilRiwayat(id: Int): List<String> {
     )
 }
 
-// Mengambil detail laporan menggunakan Dispatcher IO
-suspend fun muatDetail(id: Int): Laporan {
-
-    return withContext(Dispatchers.IO) {
-
-        // Mengambil laporan pada dispatcher IO
-        ambilLaporan(id)
-    }
+suspend fun muatDetail(id: Int): Laporan = withContext(Dispatchers.IO) {
+    ambilLaporan(id)
 }
 
-// Memantau perubahan status laporan
 fun pantauStatus(id: Int): Flow<StatusLaporan> = flow {
-
-    // Status pertama
     emit(StatusLaporan.Baru)
-
     delay(1500)
-
-    // Status kedua
     emit(StatusLaporan.Diproses("Pak Joko"))
-
     delay(2000)
-
-    // Status ketiga
     emit(StatusLaporan.Selesai("Lampu proyektor diganti"))
 }

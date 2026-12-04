@@ -1,16 +1,23 @@
 package id.ac.itera.laporkampus
 
-import id.ac.itera.laporkampus.model.*
+import id.ac.itera.laporkampus.model.Laporan
+import id.ac.itera.laporkampus.model.adaFoto
 
-fun main() {
-    val laporan1 = Laporan(
-        1, "Proyektor rusak", "GKU 1", null
+fun jalankanLatihanNullSafety() {
+    val laporanTanpaFoto = Laporan(
+        id = 1,
+        judul = "Proyektor rusak",
+        lokasi = "GKU 1",
+        fotoUrl = null
     )
 
-    val laporan2 = Laporan(
-        2, "AC rusak", "Gedung C", "foto_ac.jpg"
+    val laporanDenganFoto = Laporan(
+        id = 2,
+        judul = "AC rusak",
+        lokasi = "Gedung C",
+        fotoUrl = "foto_ac.jpg"
     )
 
-    println(laporan1.adaFoto())
-    println(laporan2.adaFoto())
+    println("Laporan 1 memiliki foto: ${laporanTanpaFoto.adaFoto()}")
+    println("Laporan 2 memiliki foto: ${laporanDenganFoto.adaFoto()}")
 }
