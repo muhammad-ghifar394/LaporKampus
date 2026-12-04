@@ -21,6 +21,10 @@ import laporkampus.shared.generated.resources.Res
 import laporkampus.shared.generated.resources.compose_multiplatform
 
 @Composable
+fun tampilkanSapaan() {
+    SapaanPelapor("Rina")
+}
+@Composable
 @Preview
 fun App() {
     MaterialTheme {
@@ -32,7 +36,7 @@ fun App() {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            SapaanPelapor(nama = "Ghifar")
+            tampilkanSapaan()
 //            Button(onClick = { showContent = !showContent }) {
 //                Text("Click me!")
 //            }
