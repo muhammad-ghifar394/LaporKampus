@@ -17,6 +17,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.painterResource
 import id.ac.itera.laporkampus.ui.SapaanPelapor
 import id.ac.itera.laporkampus.ui.TombolAksi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.unit.dp
+import id.ac.itera.laporkampus.model.Laporan
+import id.ac.itera.laporkampus.model.StatusLaporan
+import id.ac.itera.laporkampus.ui.LayarDaftar
 
 import laporkampus.shared.generated.resources.Res
 import laporkampus.shared.generated.resources.compose_multiplatform
@@ -29,39 +34,32 @@ fun tampilkanSapaan() {
 @Preview
 fun App() {
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            tampilkanSapaan()
-            TombolAksi(
-                onLaporClick = {
-                    showContent = true
-                },
-                onDetailClick = {
-                    showContent = true
-                },
-                onBatalClick = {
-                    showContent = false
-                }
+        val contoh = listOf(
+            Laporan(
+                1,
+                "Proyektor mati",
+                "GKU 1 R201",
+                null
+            ),
+            Laporan(
+                2,
+                "AC mati",
+                "GKU 2 R305",
+                null,
+                StatusLaporan.Diproses("Pak Joko")
+            ),
+            Laporan(
+                3,
+                "Keran bocor",
+                "Perpustakaan",
+                null,
+                StatusLaporan.Selesai("Keran diganti")
             )
-//            Button(onClick = { showContent = !showContent }) {
-//                Text("Click me!")
-//            }
-//            AnimatedVisibility(showContent) {
-//                val greeting = remember { Greeting().greet() }
-//                Column(
-//                    modifier = Modifier.fillMaxWidth(),
-//                    horizontalAlignment = Alignment.CenterHorizontally,
-//                ) {
-//                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-//                    Text("Compose: $greeting")
-//                }
-//            }
-        }
+        )
+
+        LayarDaftar(
+            semua = contoh,
+            susunan = Arrangement.Center
+        )
     }
 }
